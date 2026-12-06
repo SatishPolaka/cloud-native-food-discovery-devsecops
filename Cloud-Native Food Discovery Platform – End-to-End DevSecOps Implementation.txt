@@ -1,9 +1,3 @@
-DevOps Project - Dr. Kastro Kiran
-Deployment of ZOMATO Project - DevSecOps Approach
---------------------------------------------
-Repo URL: https://github.com/KastroVKiran/DevOps-Project-Zomato-Kastro.git
-
-
 1. Launch an Instance (Ubuntu, 24.04, t2.large, 30 GB)
 
 2. Connect to the instance
