@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: zomato
+  name: food
   labels:
-    app: zomato
+    app: food
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: zomato
+      app: food
   template:
     metadata:
       labels:
-        app: zomato
+        app: food
     spec:
       containers:
-      - name: zomato
-        image: kastrov/zomato:latest
+      - name: food
+        image: satishpolaka/food:v1
         ports:
         - containerPort: 3000
