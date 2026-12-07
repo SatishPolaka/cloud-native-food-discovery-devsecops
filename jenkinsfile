@@ -81,8 +81,8 @@ pipeline {
                 script {
                     withDockerRegistry(credentialsId: 'docker') {
                         sh """
-                            docker tag cloud-native-food-discovery satishpolaka/cloud-native-food-discovery:latest
-                            docker push satishpolaka/cloud-native-food-discovery:latest
+                            docker tag cloud-native-food-discovery satishpolaka/cloud-native-food-discovery:v1
+                            docker push satishpolaka/cloud-native-food-discovery:v1
                         """
                     }
                 }
@@ -93,9 +93,9 @@ pipeline {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'docker', toolName: 'docker') {
-                        sh 'docker scout quickview satishpolaka/cloud-native-food-discovery:latest'
-                        sh 'docker scout cves satishpolaka/cloud-native-food-discovery:latest'
-                        sh 'docker scout recommendations satishpolaka/cloud-native-food-discovery:latest'
+                        sh 'docker scout quickview satishpolaka/cloud-native-food-discovery:v1'
+                        sh 'docker scout cves satishpolaka/cloud-native-food-discovery:v1'
+                        sh 'docker scout recommendations satishpolaka/cloud-native-food-discovery:v1'
                     }
                 }
             }
@@ -107,7 +107,7 @@ pipeline {
                     docker run -d \
                     --name cloud-native-food-discovery \
                     -p 3000:3000 \
-                    satishpolaka/cloud-native-food-discovery:latest
+                    satishpolaka/cloud-native-food-discovery:v1
                 '''
             }
         }
